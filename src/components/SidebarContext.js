@@ -6,14 +6,17 @@ const DESKTOP_QUERY = "(min-width: 768px)";
 
 export function SidebarProvider({ children }) {
   const [isDesktop, setIsDesktop] = useState(() => window.matchMedia(DESKTOP_QUERY).matches);
-  const [isSidebarExpanded, setIsSidebarExpanded] = useState(false);
+  const [isSidebarPinned, setIsSidebarPinned] = useState(false);
+  const [isSidebarHovered, setIsSidebarHovered] = useState(false);
+  const isSidebarExpanded = isSidebarPinned || isSidebarHovered;
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
   useEffect(() => {
     const media = window.matchMedia(DESKTOP_QUERY);
     const handleChange = event => {
       setIsDesktop(event.matches);
-      setIsSidebarExpanded(false);
+      setIsSidebarPinned(false);
+      setIsSidebarHovered(false);
       setIsMobileSidebarOpen(false);
     };
     media.addEventListener("change", handleChange);
@@ -21,19 +24,28 @@ export function SidebarProvider({ children }) {
   }, []);
 
   const closeSidebar = useCallback(() => {
-    setIsSidebarExpanded(false);
+    setIsSidebarPinned(false);
+    setIsSidebarHovered(false);
     setIsMobileSidebarOpen(false);
   }, []);
 
   const toggleSidebar = useCallback(() => {
-    if (isDesktop) setIsSidebarExpanded(current => !current);
+    if (isDesktop) {
+      setIsSidebarPinned(current => !current);
+      setIsSidebarHovered(false);
+    }
     else setIsMobileSidebarOpen(current => !current);
   }, [isDesktop]);
+
+  const expandSidebarOnHover = useCallback(() => {
+    if (isDesktop) setIsSidebarHovered(true);
+  }, [isDesktop]);
+  const endSidebarHover = useCallback(() => setIsSidebarHovered(false), []);
 
   return <SidebarContext.Provider value={{
     isDesktop, isSidebarExpanded, isMobileSidebarOpen,
     isNavigationOpen: isDesktop ? isSidebarExpanded : isMobileSidebarOpen,
-    closeSidebar, toggleSidebar,
+    closeSidebar, toggleSidebar, expandSidebarOnHover, endSidebarHover,
   }}>{children}</SidebarContext.Provider>;
 }
 

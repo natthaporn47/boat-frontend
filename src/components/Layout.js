@@ -7,7 +7,7 @@ import PageHeader from "./PageHeader";
 
 const pageTitles = {
   "/": { title: "หน้าหลัก", subtitle: "ระบบควบคุมเรือพ่นยาอัตโนมัติ" },
-  "/mission": { title: "ภารกิจ / แผนที่" },
+  "/mission": { title: "ภารกิจ / แผนที่", subtitle: "เส้นทางและการควบคุมภารกิจ" },
   "/history": { title: "ประวัติการทำงาน" },
 };
 

@@ -6,13 +6,13 @@ import { useSidebar } from "./SidebarContext";
 import "./Navbar.css";
 
 const menuItems = [
-  { path: "/", label: "หน้าหลัก", icon: "lucide:house" },
-  { path: "/mission", label: "ภารกิจ / แผนที่", icon: "gis:map-route" },
+  { path: "/", label: "หน้าหลัก", icon: "garden:home-stroke-12" },
+  { path: "/mission", label: "ภารกิจ / แผนที่", icon: "solar:map-linear" },
   { path: "/history", label: "ประวัติการทำงาน", icon: "lucide:history" },
 ];
 
 function Navbar({ navigationRef }) {
-  const { isDesktop, isSidebarExpanded, isMobileSidebarOpen, closeSidebar } = useSidebar();
+  const { isDesktop, isSidebarExpanded, isMobileSidebarOpen, closeSidebar, expandSidebarOnHover, endSidebarHover } = useSidebar();
   const isExpanded = isDesktop ? isSidebarExpanded : isMobileSidebarOpen;
   const [tooltip, setTooltip] = useState(null);
   const [tooltipVisible, setTooltipVisible] = useState(false);
@@ -33,8 +33,11 @@ function Navbar({ navigationRef }) {
       <nav ref={navigationRef} id="dashboard-navigation" aria-label="เมนูหลัก"
         className={`navbar${isExpanded ? " open" : ""}`}
         inert={!isDesktop && !isMobileSidebarOpen}
+        onMouseLeave={endSidebarHover}
         onKeyDown={event => { if (event.key === "Escape") hideTooltip(); }}>
-        <div className="navbar-brand" title="Spraying Boat">
+        <div className="navbar-brand" title="Spraying Boat" onMouseEnter={() => {
+          if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) expandSidebarOnHover();
+        }}>
           <Icon icon="lucide:ship" aria-hidden="true" />
           <div className="navbar-brand-copy"><strong>Spraying Boat</strong><small>ระบบควบคุมเรือพ่นยา</small></div>
         </div>

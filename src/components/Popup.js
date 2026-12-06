@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import "./Popup.css";
 import { Icon } from "@iconify/react";
 
-function Popup({ isOpen, onClose, onConfirm }) {
+function Popup({ isOpen, onClose, onConfirm, error = "" }) {
   const [chemicals, setChemicals] = useState([
     { chemical: "", quantity: "", unit: "ลิตร" }
   ]);
@@ -89,6 +89,7 @@ function Popup({ isOpen, onClose, onConfirm }) {
           handleConfirm();
         }}>
           <h2 id="spray-popup-title">ข้อมูลการพ่นยา</h2>
+          {error && <p className="mission-error" role="alert">{error}</p>}
 
           <label htmlFor="chemical-count">จำนวนชนิดน้ำยา</label>
           <select

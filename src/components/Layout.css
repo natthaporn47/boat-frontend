@@ -47,6 +47,5 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 .control-pause:hover { background: #ffebbb; }
 .mission-button.pause:hover, .history-reset-button:hover { background: #edf2f7; border-color: #b7c5d5; }
 .history-detail-button:hover { background: #e4efff; border-color: #a8c6f2; }
-.history-pagination-buttons button:not(:disabled):not([aria-current]):hover { background: #eef5ff; border-color: #a8c6f2; }
 @media (max-width: 767px) { :root { --page-space: 12px; --section-gap: 16px; } }
 @media (prefers-reduced-motion: reduce) { button { transition: none; } button:not(:disabled):active { transform: none; } }

@@ -8,6 +8,7 @@ import History from "./pages/History";
 
 import Layout from "./components/Layout";
 import { SidebarProvider } from "./components/SidebarContext";
+import { MissionProvider } from "./components/MissionContext";
 
 function AppRoutes() {
   return (
@@ -34,7 +35,7 @@ function AppRoutes() {
 }
 
 function App() {
-  return <HashRouter><SidebarProvider><AppRoutes /></SidebarProvider></HashRouter>;
+  return <HashRouter><SidebarProvider><MissionProvider><AppRoutes /></MissionProvider></SidebarProvider></HashRouter>;
 }
 
 export default App;

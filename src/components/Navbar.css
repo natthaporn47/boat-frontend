@@ -10,6 +10,11 @@
   min-height: 52px; margin-bottom: 28px; padding: 0 10px;
 }
 .navbar-brand > svg { flex-shrink: 0; width: 28px; height: 28px; color: #86b7ff; }
+@media (hover: hover) and (pointer: fine) {
+  .navbar-brand { cursor: pointer; }
+  .navbar-brand > svg { transition: color 180ms ease; }
+  .navbar-brand:hover > svg { color: #c0dbff; }
+}
 .navbar-brand-copy { white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity 200ms ease, visibility 200ms; }
 .navbar.open .navbar-brand-copy { opacity: 1; visibility: visible; }
 .navbar-brand strong { display: block; font-size: 16px; font-weight: 600; letter-spacing: .2px; }
