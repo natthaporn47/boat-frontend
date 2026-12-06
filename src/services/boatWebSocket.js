@@ -8,9 +8,9 @@ export function connectBoatWebSocket(onData) {
   };
 
   socket.onmessage = (event) => {
-    const data = JSON.parse(event.data);
-    console.log("Boat data:", data);
-
+    let data;
+    try { data = JSON.parse(event.data); }
+    catch { console.warn('Ignored invalid boat WebSocket JSON'); return; }
     onData(data);
   };
 

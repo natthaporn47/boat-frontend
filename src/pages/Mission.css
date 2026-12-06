@@ -1,13 +1,15 @@
 ﻿.mission-main, .mission-bottom { display: grid; grid-template-columns: minmax(0, 2fr) minmax(310px, 1fr); gap: var(--section-gap); }
 .mission-main { align-items: stretch; }
 .mission-map-card { display: flex; flex-direction: column; padding: 8px; overflow: hidden; }
-.mission-map-card .map-view { --map-height: clamp(480px, 66vh, 680px); height: auto; min-height: var(--map-height); flex: 1; }
-.mission-info-card { padding: 20px; }
+.mission-map-card .map-view { --map-height: clamp(480px, 66vh, 680px); height: var(--map-height); min-height: var(--map-height); flex: 1 0 var(--map-height); }
+.mission-info-card { padding: 24px; }
 .mission-name { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; padding: 12px; border: 1px solid #dbe8ff; border-radius: 8px; color: #1463e8; background: #eef5ff; font-weight: 600; }
 .mission-info-row { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid #edf0f3; font-size: 13px; }
 .mission-info-row svg { width: 18px; height: 18px; color: #64748b; }
 .mission-info-row > span { color: #64748b; }
 .mission-info-row strong { color: #334155; font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
+.mission-info-row { grid-template-columns: 20px minmax(0, 1fr) minmax(0, 1.2fr); }
+.mission-info-row strong { overflow-wrap: anywhere; }
 .mission-button { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; margin-top: 10px; padding: 10px 12px; border: 1px solid transparent; border-radius: 8px; color: white; font-size: 14px; font-weight: 600; cursor: pointer; }
 .mission-button.start { background: #0d6efd; }
 .mission-button.pause { background: white; color: #334155; border-color: #d5dce5; }
@@ -38,4 +40,40 @@
   .route-data .arrow { display: none; }
   .mission-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
   .mission-legend h3 { grid-column: 1 / -1; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .mission-main, .mission-bottom { grid-template-columns: minmax(0, 1fr); }
+}
+
+.mission-map-heading { padding: 12px 12px 0; }
+.mission-map-caption { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 12px; font-size: 12px; color: var(--muted); }
+.mission-map-caption svg { color: var(--primary); width: 16px; height: 16px; }
+.mission-map-caption span { margin-left: auto; font-size: 11px; }
+.panel-title { margin-bottom: 16px; }
+.mission-controls { margin-top: 16px; padding-top: 8px; border-top: 1px solid var(--border); }
+.mission-simulation { margin-bottom: var(--section-gap); padding: 20px; background: #fff; border: 1px solid var(--border); border-radius: var(--card-radius); }
+.mission-simulation > p { font-size: 12px; color: var(--muted); }
+.simulation-toolbar, .simulation-review { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.mission-simulation button { min-height: 40px; padding: 8px 12px; border: 1px solid #cbd9e8; border-radius: 8px; background: #f8fbff; color: #24588b; cursor: pointer; font-size: 12px; }
+.mission-simulation button:hover:not(:disabled) { background: #e8f1fd; border-color: #95b7dc; }
+.simulation-review { padding-top: 16px; border-top: 1px solid var(--border); }
+.simulation-review label { display: grid; gap: 6px; font-size: 12px; }
+.simulation-review input { width: 240px; max-width: 100%; min-height: 40px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; }
+.simulation-review > span, .simulation-route-info { font-size: 12px; color: var(--muted); }
+.mission-error { color: #b42332 !important; font-size: 12px; overflow-wrap: anywhere; }
+.simulation-progress { display: grid; gap: 6px; margin-top: 16px; font-size: 12px; color: var(--muted); }
+.simulation-progress progress { width: 100%; height: 6px; accent-color: #0d6efd; }
+.route-legend-line { width: 18px; height: 3px; background: #14945a; flex-shrink: 0; }
+.mission-device-location { padding: 0 12px 12px; font-size: 12px; color: var(--muted); }
+.mission-device-location button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; border: 1px solid var(--border); border-radius: 8px; background: white; color: #24588b; padding: 8px 12px; cursor: pointer; }
+.mission-device-location button:hover:not(:disabled) { background: #eef5ff; border-color: #adc7e4; }
+.mission-device-location p { margin: 8px 0 4px; overflow-wrap: anywhere; }
+.mission-device-location small { display: block; font-size: 11px; }
+.user-legend-dot { width: 10px; height: 10px; border-radius: 50%; background: #7950b8; margin-inline: 4px; flex-shrink: 0; }
+@media (max-width: 767px) { .mission-simulation { padding: 16px; } .simulation-review label, .simulation-review input { width: 100%; } }
+.mission-legend p:nth-of-type(1) svg { color: #228452; }
+.mission-legend p:nth-of-type(4) svg { color: #dc3545; }
+@media (min-width: 1280px) { .mission-main, .mission-bottom { grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr); } }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .sidebar-expanded .mission-main, .sidebar-expanded .mission-bottom { grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); }
 }

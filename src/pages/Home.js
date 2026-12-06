@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from "react";
-import PageHeader from "../components/PageHeader";
 import "../pages/Home.css";
-import { Icon } from "@iconify/react";
-import Popup from "../components/Popup";
+import { Icon } from '@iconify/react';
 import MapView from "../components/MapView";
+import { Link } from "react-router-dom";
+import { getBoatPosition } from "../utils/boatPosition";
+import { useMission } from "../components/MissionContext";
 
-function Home({ onMenuClick }) {
-  const [showPopup, setShowPopup] = useState(false);
+function Home() {
+  const { state: simulation } = useMission();
   const [piOnline, setPiOnline] = useState(false);
   const [boatData, setBoatData] = useState(null);
   useEffect(() => {
@@ -45,162 +46,49 @@ function Home({ onMenuClick }) {
     return () => clearInterval(piTimer);
   }, []);
 
+  const isSimulation = Boolean(simulation.position) || ['TEACHING', 'RUNNING'].includes(simulation.status);
+  const position = isSimulation ? simulation.position : getBoatPosition(boatData);
+  const gps = boatData?.sensors?.gps ?? boatData?.gps;
+  const lidar = boatData?.sensors?.lidar ?? boatData?.lidar;
+  const gpsReady = gps === true || gps?.fix === true;
+  const lidarReady = lidar === true || lidar?.ready === true || lidar?.connected === true;
+  const statuses = [
+    { name: 'Raspberry Pi', icon: 'lucide:cpu', ready: piOnline, text: piOnline ? 'พร้อมใช้งาน' : 'ไม่พร้อมใช้งาน' },
+    { name: 'ระบบควบคุม', icon: 'lucide:bot', ready: Boolean(boatData), text: boatData ? 'พร้อมใช้งาน' : 'ไม่พร้อมใช้งาน' },
+    { name: 'GPS', icon: 'lucide:map-pin', ready: gpsReady, text: gpsReady ? 'รับสัญญาณปกติ' : 'ไม่มีสัญญาณ' },
+    { name: 'LiDAR', icon: 'lucide:radar', ready: lidarReady, text: lidarReady ? 'ทำงานปกติ' : 'ไม่พร้อมใช้งาน' },
+    { name: 'ปั๊มน้ำยา', icon: 'lucide:droplets', ready: null, text: 'ยังไม่มีข้อมูล' },
+    { name: 'การเชื่อมต่อเรือ', icon: 'lucide:unplug', ready: piOnline, text: piOnline ? 'เชื่อมต่อแล้ว' : 'ไม่ได้เชื่อมต่อ' },
+  ];
+
   return (
-    <>
-      <PageHeader
-        title="หน้าหลัก"
-        subtitle="ระบบควบคุมเรือพ่นยาอัตโนมัติ"
-        onMenuClick={onMenuClick}
-      />
-      <div className="home-content">
-        {/* แถวที่ 1 */}
-        <div className="status-grid">
-          <div className="dashboard-card system-status-card">
-            <h3>สถานะระบบ</h3>
-
-            {/* Raspberry Pi */}
-            <div className="system-status-row">
-              <div className="system-status-name">
-                <Icon icon="fontisto:raspberry-pi" />
-                <span>Raspberry Pi</span>
-              </div>
-
-              <div className="system-status-value">
-                <span>{piOnline ? "พร้อมใช้งาน" : "ไม่พร้อมใช้งาน"}</span>
-
-                <span
-                  className={`system-status-dot ${
-                    piOnline ? "online" : "offline"
-                  }`}
-                />
-              </div>
-            </div>
-
-            {/* ระบบควบคุม */}
-            <div className="system-status-row">
-              <div className="system-status-name">
-                <Icon icon="mdi:robot-outline" />
-                <span>ระบบควบคุม</span>
-              </div>
-
-              <div className="system-status-value">
-                <span>{boatData ? "พร้อมใช้งาน" : "ไม่พร้อมใช้งาน"}</span>
-
-                <span
-                  className={`system-status-dot ${
-                    boatData ? "online" : "offline"
-                  }`}
-                />
-              </div>
-            </div>
-
-            {/* GPS */}
-            <div className="system-status-row">
-              <div className="system-status-name">
-                <Icon icon="bx:map" />
-                <span>GPS</span>
-              </div>
-
-              <div className="system-status-value">
-                <span>{boatData?.gps ? "รับสัญญาณปกติ" : "ไม่มีสัญญาณ"}</span>
-
-                <span
-                  className={`system-status-dot ${
-                    boatData?.gps ? "online" : "offline"
-                  }`}
-                />
-              </div>
-            </div>
-
-            {/* LiDAR */}
-            <div className="system-status-row">
-              <div className="system-status-name">
-                <Icon icon="gala:radar" />
-                <span>LiDAR</span>
-              </div>
-
-              <div className="system-status-value">
-                <span>{boatData?.lidar ? "ทำงานปกติ" : "ไม่พร้อมใช้งาน"}</span>
-
-                <span
-                  className={`system-status-dot ${
-                    boatData?.lidar ? "online" : "offline"
-                  }`}
-                />
-              </div>
-            </div>
-
-            {/* การเชื่อมต่อเรือ */}
-            <div className="system-status-row">
-              <div className="system-status-name">
-                <Icon icon="gravity-ui:plug-connection" />
-                <span>การเชื่อมต่อเรือ</span>
-              </div>
-
-              <div className="system-status-value">
-                <span>{piOnline ? "เชื่อมต่อแล้ว" : "ไม่ได้เชื่อมต่อ"}</span>
-
-                <span
-                  className={`system-status-dot ${
-                    piOnline ? "online" : "offline"
-                  }`}
-                />
-              </div>
-            </div>
-          </div>
-          <div className="dashboard-card">
-            <h3>ภารกิจปัจจุบัน</h3>
-            <p>พ่นยาแปลง A</p>
-          </div>
-
-          <div className="dashboard-card control-card">
-            <h3>ควบคุมเรือ</h3>
-
-            <button
-              className="control-button control-start"
-              onClick={() => setShowPopup(true)}
-            >
-              <Icon icon="carbon:play-filled-alt"></Icon>เริ่มภารกิจ
-            </button>
-            <button
-              className="control-button control-pause"
-            >
-              <Icon icon="carbon:stop-filled-alt"></Icon>หยุดชั่วคราว
-            </button>
-            <button
-              className="control-button control-emergency"
-            >
-              <Icon icon="ci:triangle-warning"></Icon>หยุดฉุกเฉิน
-            </button>
-          </div>
+    <div className="home-content">
+      <section className="dashboard-card system-status-card" aria-labelledby="system-summary-title">
+        <div className="section-heading"><h2 id="system-summary-title">สถานะระบบ</h2><span>ตรวจสอบทุก 3 วินาที</span></div>
+        <div className="system-summary-grid">
+          {statuses.map(status => <div className="system-status-row" key={status.name}>
+            <div className="system-status-name"><Icon icon={status.icon} aria-hidden="true" /><span>{status.name}</span></div>
+            <div className="system-status-value"><span className={`system-status-dot ${status.ready === null ? 'unknown' : status.ready ? 'online' : 'offline'}`} /><span>{status.text}</span></div>
+          </div>)}
         </div>
-
-        {/* แถวที่ 2 */}
-        <div className="main-grid">
-          <div className="dashboard-card location-card">
-            <h3>ตำแหน่งปัจจุบัน</h3>
-
-            <p>Latitude : 13.812345° N</p>
-            <p>Longitude : 100.123456° E</p>
-          </div>
-
-          <div className="dashboard-card map-card">
-            <h3>แผนที่การทำงาน</h3>
-            <MapView />
-            {/* ตรงนี้ค่อยใส่ Map */}
-          </div>
+      </section>
+      <section className="dashboard-card home-location" aria-labelledby="boat-location-title">
+        <div className="section-heading">
+          <h2 id="boat-location-title">ตำแหน่งเรือปัจจุบัน</h2>
+          <Link className="home-mission-link" to="/mission">ไปหน้าภารกิจ / แผนที่ →</Link>
         </div>
+        <div className="home-location-details" aria-live="polite">
+          {position ? <>
+            <span>ละติจูด <strong>{position.lat.toFixed(6)}</strong></span>
+            <span>ลองจิจูด <strong>{position.lng.toFixed(6)}</strong></span>
+            <span>{simulation.position ? 'ตำแหน่งจำลอง · ดูเส้นทางและควบคุมการจำลองที่หน้าภารกิจ / แผนที่' : 'พิกัดล่าสุดที่ได้รับจากเรือ · ตรวจสอบทุก 3 วินาที'}</span>
+          </> : <span>{isSimulation ? 'รอพิกัดจำลอง · ดูการทำงานที่หน้าภารกิจ / แผนที่' : piOnline ? "รอข้อมูลพิกัด GPS จากเรือ" : "ยังไม่ได้รับตำแหน่งเรือ · รอการเชื่อมต่อ Raspberry Pi"}</span>}
+        </div>
+        <MapView position={position} followPosition />
+        {!position && <p className="home-location-note">แผนที่แสดงพื้นที่เริ่มต้นสำหรับดูแผนที่ ยังไม่มีจุดตำแหน่งเรือจริง</p>}
+      </section>
 
-        <Popup
-          isOpen={showPopup}
-          onClose={() => setShowPopup(false)}
-          onConfirm={(data) => {
-            console.log(data);
-            setShowPopup(false);
-          }}
-        />
-      </div>
-    </>
+    </div>
   );
 }
 
